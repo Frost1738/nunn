@@ -1,586 +1,431 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
-// Import Bootstrap CSS (you can also include it in index.html or App.js)
-import "bootstrap/dist/css/bootstrap.min.css";
+const StudentDashboard = () => {
+  const [socialOpen, setSocialOpen] = useState(true);
+  const [activeMenu, setActiveMenu] = useState("Dashboard");
 
-const JkuatClone = () => {
-  // State for the hero slider
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  // Hero slides data
-  const slides = [
+  const menuItems = [
+    { icon: "bi-grid", label: "Dashboard" },
     {
-      image:
-        "https://via.placeholder.com/1200x500/213373/ffffff?text=JKUAT+Main+Campus",
-      title: "Welcome to JKUAT",
-      subtitle: "Jomo Kenyatta University of Agriculture and Technology",
+      icon: "bi-globe",
+      label: "Socials",
+      hasSub: true,
+      subItems: ["News", "Events"],
     },
-    {
-      image:
-        "https://via.placeholder.com/1200x500/96c844/ffffff?text=Research+%26+Innovation",
-      title: "Research & Innovation",
-      subtitle: "Driving Kenya's Technological Advancement",
-    },
-    {
-      image:
-        "https://via.placeholder.com/1200x500/da1318/ffffff?text=Student+Life",
-      title: "Student Life",
-      subtitle: "Vibrant Campus Community",
-    },
-  ];
-
-  // Auto-advance slider
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
-
-  // News items
-  const newsItems = [
-    {
-      date: "15 Jan 2024",
-      title: "JKUAT Ranked Top University in Kenya",
-      excerpt:
-        "JKUAT has been ranked as the top university in Kenya for the third consecutive year.",
-    },
-    {
-      date: "10 Jan 2024",
-      title: "New Research Grant Awarded",
-      excerpt:
-        "JKUAT researchers receive a KES 50 million grant for agricultural innovation.",
-    },
-    {
-      date: "05 Jan 2024",
-      title: "Graduation Ceremony Announced",
-      excerpt: "The 42nd graduation ceremony will be held on 15th March 2024.",
-    },
-  ];
-
-  // Quick links
-  const quickLinks = [
-    { label: "Student Portal", icon: "bi-person" },
-    { label: "Staff Portal", icon: "bi-briefcase" },
-    { label: "E-Learning", icon: "bi-book" },
-    { label: "Library", icon: "bi-journal-bookmark" },
-    { label: "Alumni", icon: "bi-people" },
-    { label: "Contact Us", icon: "bi-envelope" },
+    { icon: "bi-chat-dots", label: "Message" },
+    { icon: "bi-building", label: "Admission", hasArrow: true },
+    { icon: "bi-book", label: "Academic", hasArrow: true },
+    { icon: "bi-folder", label: "Repository" },
+    { icon: "bi-bank", label: "Financials", hasArrow: true },
+    { icon: "bi-clipboard-check", label: "Online Survey", hasArrow: true },
+    { icon: "bi-question-circle", label: "Evaluations", hasArrow: true },
+    { icon: "bi-chat-square-text", label: "Complaints" },
+    { icon: "bi-question-octagon", label: "FAQs" },
+    { icon: "bi-headset", label: "Virtual Assistant" },
   ];
 
   return (
-    <div style={{ fontFamily: "Roboto, sans-serif" }}>
-      {/* Top Bar */}
-      <div
-        style={{
-          backgroundColor: "#213373",
-          color: "#fff",
-          padding: "8px 0",
-          fontSize: "14px",
-        }}
-      >
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-md-6">
-              <span>
-                <i className="bi bi-telephone me-2"></i>+254 67 52711
-              </span>
-              <span className="ms-4">
-                <i className="bi bi-envelope me-2"></i>info@jkuat.ac.ke
-              </span>
-            </div>
-            <div className="col-md-6 text-end">
-              <a href="#" className="text-white me-3">
-                <i className="bi bi-facebook"></i>
-              </a>
-              <a href="#" className="text-white me-3">
-                <i className="bi bi-twitter"></i>
-              </a>
-              <a href="#" className="text-white me-3">
-                <i className="bi bi-instagram"></i>
-              </a>
-              <a href="#" className="text-white me-3">
-                <i className="bi bi-linkedin"></i>
-              </a>
-              <a href="#" className="text-white">
-                <i className="bi bi-youtube"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Header */}
+    <div
+      className="d-flex flex-column vh-100"
+      style={{ fontFamily: "Roboto, sans-serif", backgroundColor: "#f5f6fa" }}
+    >
+      {/* Top Header */}
       <header
-        style={{
-          backgroundColor: "#fff",
-          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-        }}
+        className="d-flex align-items-center justify-content-between px-3 bg-white border-bottom"
+        style={{ height: "70px" }}
       >
-        <div className="container">
-          <div className="row align-items-center py-3">
-            <div className="col-md-4">
-              <div className="d-flex align-items-center">
-                <img
-                  src="https://via.placeholder.com/60x60/96c844/ffffff?text=JKUAT"
-                  alt="JKUAT Logo"
-                  style={{
-                    width: "60px",
-                    height: "60px",
-                    borderRadius: "50%",
-                    marginRight: "12px",
-                  }}
-                />
-                <div>
-                  <h5
-                    className="mb-0"
-                    style={{
-                      color: "#213373",
-                      fontWeight: "bold",
-                      fontSize: "16px",
-                    }}
-                  >
-                    Jomo Kenyatta University
-                  </h5>
-                  <small style={{ color: "#96c844", fontWeight: "600" }}>
-                    of Agriculture and Technology
-                  </small>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-8">
-              <nav className="navbar navbar-expand-lg navbar-light p-0">
-                <button
-                  className="navbar-toggler"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#navbarNav"
-                >
-                  <span className="navbar-toggler-icon"></span>
-                </button>
-                <div
-                  className="collapse navbar-collapse justify-content-end"
-                  id="navbarNav"
-                >
-                  <ul className="navbar-nav">
-                    <li className="nav-item">
-                      <a
-                        className="nav-link fw-bold"
-                        href="#"
-                        style={{ color: "#213373" }}
-                      >
-                        Home
-                      </a>
-                    </li>
-                    <li className="nav-item">
-                      <a
-                        className="nav-link fw-bold"
-                        href="#"
-                        style={{ color: "#213373" }}
-                      >
-                        About
-                      </a>
-                    </li>
-                    <li className="nav-item">
-                      <a
-                        className="nav-link fw-bold"
-                        href="#"
-                        style={{ color: "#213373" }}
-                      >
-                        Academics
-                      </a>
-                    </li>
-                    <li className="nav-item">
-                      <a
-                        className="nav-link fw-bold"
-                        href="#"
-                        style={{ color: "#213373" }}
-                      >
-                        Admissions
-                      </a>
-                    </li>
-                    <li className="nav-item">
-                      <a
-                        className="nav-link fw-bold"
-                        href="#"
-                        style={{ color: "#213373" }}
-                      >
-                        Research
-                      </a>
-                    </li>
-                    <li className="nav-item">
-                      <a
-                        className="nav-link fw-bold"
-                        href="#"
-                        style={{ color: "#213373" }}
-                      >
-                        Contact
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </nav>
-            </div>
+        <div className="d-flex align-items-center">
+          <img
+            src="https://via.placeholder.com/50x50/2e7d32/ffffff?text=JKUAT"
+            alt="Logo"
+            style={{
+              width: "50px",
+              height: "50px",
+              borderRadius: "50%",
+              marginRight: "20px",
+            }}
+          />
+          <button
+            className="btn btn-link text-success p-0 me-3"
+            style={{ fontSize: "22px" }}
+          >
+            <i className="bi bi-list"></i>
+          </button>
+          <h5
+            className="mb-0"
+            style={{ color: "#7cb342", fontWeight: "bold", fontSize: "20px" }}
+          >
+            Jomo Kenyatta University Of Agriculture And Technology
+          </h5>
+        </div>
+        <div className="d-flex align-items-center">
+          <div className="position-relative me-4">
+            <i className="bi bi-bell fs-4 text-secondary"></i>
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              style={{ fontSize: "10px" }}
+            >
+              0
+            </span>
+          </div>
+          <div className="d-flex align-items-center">
+            <i className="bi bi-person-circle fs-3 text-secondary me-2"></i>
+            <span className="text-secondary">
+              Hi, <strong>Okwaro</strong>
+            </span>
+            <i
+              className="bi bi-caret-down-fill ms-1 text-secondary"
+              style={{ fontSize: "10px" }}
+            ></i>
           </div>
         </div>
       </header>
 
-      {/* Hero Slider */}
-      <div id="heroCarousel" className="carousel slide" data-bs-ride="carousel">
-        <div className="carousel-inner">
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className={`carousel-item ${index === currentSlide ? "active" : ""}`}
-              style={{
-                backgroundImage: `url(${slide.image})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                height: "500px",
-              }}
+      <div className="d-flex flex-grow-1" style={{ overflow: "hidden" }}>
+        {/* Sidebar */}
+        <aside
+          style={{
+            width: "240px",
+            backgroundColor: "#8bc34a",
+            overflowY: "auto",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+          }}
+        >
+          <ul className="list-unstyled mb-0">
+            {menuItems.map((item, idx) => (
+              <li key={idx}>
+                <div
+                  onClick={() => {
+                    if (item.hasSub) setSocialOpen(!socialOpen);
+                    else setActiveMenu(item.label);
+                  }}
+                  className="d-flex align-items-center justify-content-between px-3 py-3"
+                  style={{
+                    backgroundColor:
+                      activeMenu === item.label
+                        ? "#7cb342"
+                        : item.label === "Socials"
+                          ? "#d32f2f"
+                          : "transparent",
+                    color: "#fff",
+                    cursor: "pointer",
+                    fontWeight: 500,
+                    fontSize: "14px",
+                    borderBottom: "1px solid rgba(255,255,255,0.1)",
+                  }}
+                >
+                  <div className="d-flex align-items-center">
+                    <i
+                      className={`bi ${item.icon} me-3`}
+                      style={{ fontSize: "18px" }}
+                    ></i>
+                    <span>{item.label}</span>
+                  </div>
+                  {item.hasSub && (
+                    <i
+                      className={`bi bi-chevron-${socialOpen ? "down" : "right"}`}
+                      style={{ fontSize: "12px" }}
+                    ></i>
+                  )}
+                  {item.hasArrow && (
+                    <i
+                      className="bi bi-chevron-right"
+                      style={{ fontSize: "12px" }}
+                    ></i>
+                  )}
+                </div>
+                {item.hasSub && socialOpen && (
+                  <ul
+                    className="list-unstyled"
+                    style={{ backgroundColor: "#b71c1c" }}
+                  >
+                    {item.subItems.map((sub, sIdx) => (
+                      <li
+                        key={sIdx}
+                        className="px-5 py-2 text-white"
+                        style={{
+                          cursor: "pointer",
+                          fontSize: "13px",
+                          borderBottom: "1px solid rgba(255,255,255,0.05)",
+                        }}
+                      >
+                        {sub}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div
+            className="p-3 text-white"
+            style={{ fontSize: "11px", opacity: 0.8 }}
+          >
+            ©2026 - ABNO Softwares International
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-grow-1 p-4" style={{ overflowY: "auto" }}>
+          {/* Top Sub-nav */}
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <h6
+              className="mb-0"
+              style={{ color: "#7cb342", fontWeight: "bold" }}
             >
-              <div
+              Dashboard
+            </h6>
+            <div className="d-flex">
+              <a
+                href="#"
+                className="text-decoration-none me-5"
                 style={{
-                  backgroundColor: "rgba(33, 51, 115, 0.6)",
-                  height: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                  color: "#fff",
-                  textAlign: "center",
+                  color: "#7cb342",
+                  fontWeight: "500",
+                  fontSize: "14px",
                 }}
               >
-                <h1
-                  style={{
-                    fontSize: "42px",
-                    fontWeight: "bold",
-                    textShadow: "2px 2px 4px rgba(0,0,0,0.5)",
-                  }}
-                >
-                  {slide.title}
-                </h1>
-                <p
-                  style={{
-                    fontSize: "20px",
-                    textShadow: "1px 1px 2px rgba(0,0,0,0.5)",
-                  }}
-                >
-                  {slide.subtitle}
-                </p>
-                <button
-                  className="btn mt-3"
-                  style={{
-                    backgroundColor: "#96c844",
-                    color: "#fff",
-                    padding: "12px 32px",
-                    fontWeight: "bold",
-                    border: "none",
-                    borderRadius: "4px",
-                  }}
-                >
-                  Learn More
-                </button>
-              </div>
+                Finance
+              </a>
+              <a
+                href="#"
+                className="text-decoration-none"
+                style={{
+                  color: "#7cb342",
+                  fontWeight: "500",
+                  fontSize: "14px",
+                }}
+              >
+                View Statement
+              </a>
             </div>
-          ))}
-        </div>
-        <button
-          className="carousel-control-prev"
-          type="button"
-          onClick={() =>
-            setCurrentSlide(
-              (prev) => (prev - 1 + slides.length) % slides.length,
-            )
-          }
-        >
-          <span className="carousel-control-prev-icon"></span>
-        </button>
-        <button
-          className="carousel-control-next"
-          type="button"
-          onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-        >
-          <span className="carousel-control-next-icon"></span>
-        </button>
-      </div>
+          </div>
 
-      {/* Quick Links */}
-      <section style={{ backgroundColor: "#0b1c00", padding: "40px 0" }}>
-        <div className="container">
           <div className="row">
-            {quickLinks.map((link, index) => (
-              <div key={index} className="col-md-2 col-6 text-center mb-3">
+            {/* Left Column */}
+            <div className="col-lg-8">
+              {/* Welcome Card */}
+              <div
+                className="card border-0 shadow-sm mb-4"
+                style={{ borderRadius: "8px", padding: "30px" }}
+              >
+                <div className="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h3
+                      style={{
+                        color: "#7cb342",
+                        fontWeight: "bold",
+                        marginBottom: "15px",
+                      }}
+                    >
+                      Welcome back, Okwaro
+                    </h3>
+                    <p
+                      className="mb-0 text-secondary"
+                      style={{ fontSize: "15px" }}
+                    >
+                      We're delighted to have you. Need help on system walk
+                      through?
+                      <br />
+                      Navigate to virtual assistant on the side menu
+                    </p>
+                  </div>
+                  <div
+                    style={{ fontSize: "80px", color: "#7cb342", opacity: 0.7 }}
+                  >
+                    <i className="bi bi-laptop"></i>
+                  </div>
+                </div>
+              </div>
+
+              {/* Current Registered Units */}
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h5
+                  className="mb-0"
+                  style={{
+                    color: "#7cb342",
+                    fontWeight: "bold",
+                    fontSize: "18px",
+                  }}
+                >
+                  Current Registered Units
+                </h5>
                 <a
                   href="#"
                   className="text-decoration-none"
                   style={{
-                    color: "#fff",
-                    display: "block",
-                    padding: "20px 10px",
-                    borderRadius: "8px",
-                    transition: "background 0.3s",
+                    color: "#7cb342",
+                    fontWeight: "500",
+                    fontSize: "14px",
                   }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.backgroundColor = "#96c844")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.backgroundColor = "transparent")
-                  }
                 >
-                  <i
-                    className={`bi ${link.icon}`}
-                    style={{
-                      fontSize: "32px",
-                      display: "block",
-                      marginBottom: "8px",
-                    }}
-                  ></i>
-                  <span style={{ fontSize: "14px" }}>{link.label}</span>
+                  View All
                 </a>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* News Section */}
-      <section style={{ padding: "60px 0", backgroundColor: "#f8f9fa" }}>
-        <div className="container">
-          <h2
-            className="text-center mb-5"
-            style={{ color: "#213373", fontWeight: "bold" }}
-          >
-            Latest News & Events
-          </h2>
-          <div className="row">
-            {newsItems.map((news, index) => (
-              <div key={index} className="col-md-4 mb-4">
-                <div
-                  className="card h-100"
-                  style={{
-                    border: "none",
-                    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  <div
-                    style={{
-                      height: "180px",
-                      backgroundColor:
-                        index === 0
-                          ? "#213373"
-                          : index === 1
-                            ? "#96c844"
-                            : "#da1318",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <i
-                      className="bi bi-newspaper"
-                      style={{ fontSize: "48px", color: "#fff" }}
-                    ></i>
-                  </div>
-                  <div className="card-body">
-                    <small style={{ color: "#da1318", fontWeight: "bold" }}>
-                      {news.date}
-                    </small>
-                    <h5
-                      className="card-title mt-2"
-                      style={{ color: "#213373", fontWeight: "bold" }}
-                    >
-                      {news.title}
+              <div
+                className="card border-0 shadow-sm"
+                style={{ borderRadius: "8px", overflow: "hidden" }}
+              >
+                <div className="table-responsive">
+                  <table className="table mb-0">
+                    <thead>
+                      <tr
+                        style={{
+                          backgroundColor: "#f8f9fa",
+                          borderBottom: "1px solid #eee",
+                        }}
+                      >
+                        <th className="fw-normal text-secondary border-0 py-3 ps-4">
+                          Unit Name
+                        </th>
+                        <th className="fw-normal text-secondary border-0 py-3">
+                          Unit Code
+                        </th>
+                        <th className="fw-normal text-secondary border-0 py-3 pe-4">
+                          Status
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colSpan="3" className="text-center py-5 border-0">
+                          <div style={{ fontSize: "60px", color: "#9e9e9e" }}>
+                            <i className="bi bi-inbox"></i>
+                          </div>
+                          <p
+                            className="mt-2 mb-0 fw-bold"
+                            style={{ color: "#333" }}
+                          >
+                            No Units
+                          </p>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column */}
+            <div className="col-lg-4">
+              {/* Fee Balance Card */}
+              <div
+                className="card border-0 shadow-sm mb-4 text-white"
+                style={{
+                  backgroundColor: "#0d6efd",
+                  borderRadius: "8px",
+                  padding: "30px",
+                }}
+              >
+                <div className="d-flex align-items-center">
+                  <div>
+                    <h5 className="mb-1" style={{ fontWeight: "bold" }}>
+                      Fee Balance
                     </h5>
-                    <p className="card-text" style={{ color: "#666" }}>
-                      {news.excerpt}
+                    <p className="mb-0" style={{ fontSize: "15px" }}>
+                      KES -116,336.00
                     </p>
-                    <a
-                      href="#"
-                      style={{
-                        color: "#96c844",
-                        fontWeight: "bold",
-                        textDecoration: "none",
-                      }}
-                    >
-                      Read More <i className="bi bi-arrow-right"></i>
-                    </a>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Statistics Section */}
-      <section
-        style={{ padding: "60px 0", backgroundColor: "#213373", color: "#fff" }}
-      >
-        <div className="container">
-          <div className="row text-center">
-            <div className="col-md-3 mb-3">
-              <h2
+              {/* Semester Progress Card */}
+              <div
+                className="card border-0 shadow-sm mb-4 text-white"
                 style={{
-                  fontSize: "48px",
-                  fontWeight: "bold",
-                  color: "#96c844",
+                  backgroundColor: "#3f51b5",
+                  borderRadius: "8px",
+                  padding: "30px",
                 }}
               >
-                30,000+
-              </h2>
-              <p>Students</p>
-            </div>
-            <div className="col-md-3 mb-3">
-              <h2
-                style={{
-                  fontSize: "48px",
-                  fontWeight: "bold",
-                  color: "#96c844",
-                }}
-              >
-                1,200+
-              </h2>
-              <p>Staff Members</p>
-            </div>
-            <div className="col-md-3 mb-3">
-              <h2
-                style={{
-                  fontSize: "48px",
-                  fontWeight: "bold",
-                  color: "#96c844",
-                }}
-              >
-                200+
-              </h2>
-              <p>Programs</p>
-            </div>
-            <div className="col-md-3 mb-3">
-              <h2
-                style={{
-                  fontSize: "48px",
-                  fontWeight: "bold",
-                  color: "#96c844",
-                }}
-              >
-                50+
-              </h2>
-              <p>Years of Excellence</p>
-            </div>
-          </div>
-        </div>
-      </section>
+                <div className="d-flex">
+                  <div
+                    className="d-flex align-items-center justify-content-center me-3"
+                    style={{
+                      width: "50px",
+                      height: "60px",
+                      backgroundColor: "#fff",
+                      borderRadius: "4px",
+                    }}
+                  >
+                    <i
+                      className="bi bi-bookmark-fill"
+                      style={{ color: "#3f51b5", fontSize: "24px" }}
+                    ></i>
+                  </div>
+                  <div className="flex-grow-1">
+                    <h6
+                      className="mb-1"
+                      style={{ fontWeight: "bold", fontSize: "13px" }}
+                    >
+                      SEMESTER 1 2026/2027
+                    </h6>
+                    <p
+                      className="mb-2"
+                      style={{ fontSize: "11px", opacity: 0.9 }}
+                    >
+                      B.Sc. Information Technology
+                    </p>
+                    <p
+                      className="mb-2"
+                      style={{ fontSize: "13px", fontWeight: "bold" }}
+                    >
+                      Current Session Progress
+                    </p>
+                    <div className="d-flex align-items-center">
+                      <div
+                        className="progress flex-grow-1"
+                        style={{
+                          height: "10px",
+                          backgroundColor: "rgba(255,255,255,0.3)",
+                          borderRadius: "5px",
+                        }}
+                      >
+                        <div
+                          className="progress-bar"
+                          style={{
+                            width: "93%",
+                            backgroundColor: "#0d6efd",
+                            borderRadius: "5px",
+                          }}
+                        ></div>
+                      </div>
+                      <span
+                        className="ms-2"
+                        style={{ fontSize: "11px", fontWeight: "bold" }}
+                      >
+                        93%
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-      {/* Footer */}
-      <footer
-        style={{
-          backgroundColor: "#0b1c00",
-          color: "#fff",
-          padding: "60px 0 20px",
-        }}
-      >
-        <div className="container">
-          <div className="row">
-            <div className="col-md-4 mb-4">
-              <h5
-                style={{
-                  color: "#96c844",
-                  fontWeight: "bold",
-                  marginBottom: "20px",
-                }}
+              {/* Hostel Info */}
+              <div
+                className="card border-0 shadow-sm"
+                style={{ borderRadius: "8px", padding: "20px" }}
               >
-                About JKUAT
-              </h5>
-              <p style={{ color: "#ccc", lineHeight: "1.8" }}>
-                Jomo Kenyatta University of Agriculture and Technology is a
-                public university located in Juja, Kenya. Established in 1981,
-                the university offers programs in agriculture, engineering,
-                technology, and business.
-              </p>
-            </div>
-            <div className="col-md-4 mb-4">
-              <h5
-                style={{
-                  color: "#96c844",
-                  fontWeight: "bold",
-                  marginBottom: "20px",
-                }}
-              >
-                Quick Links
-              </h5>
-              <ul className="list-unstyled">
-                <li className="mb-2">
-                  <a href="#" style={{ color: "#ccc", textDecoration: "none" }}>
-                    Student Portal
-                  </a>
-                </li>
-                <li className="mb-2">
-                  <a href="#" style={{ color: "#ccc", textDecoration: "none" }}>
-                    Staff Portal
-                  </a>
-                </li>
-                <li className="mb-2">
-                  <a href="#" style={{ color: "#ccc", textDecoration: "none" }}>
-                    E-Learning
-                  </a>
-                </li>
-                <li className="mb-2">
-                  <a href="#" style={{ color: "#ccc", textDecoration: "none" }}>
-                    Library
-                  </a>
-                </li>
-                <li className="mb-2">
-                  <a href="#" style={{ color: "#ccc", textDecoration: "none" }}>
-                    Alumni
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div className="col-md-4 mb-4">
-              <h5
-                style={{
-                  color: "#96c844",
-                  fontWeight: "bold",
-                  marginBottom: "20px",
-                }}
-              >
-                Contact Us
-              </h5>
-              <p style={{ color: "#ccc", marginBottom: "8px" }}>
-                <i
-                  className="bi bi-geo-alt me-2"
-                  style={{ color: "#96c844" }}
-                ></i>
-                P.O. Box 62000-00200, Nairobi, Kenya
-              </p>
-              <p style={{ color: "#ccc", marginBottom: "8px" }}>
-                <i
-                  className="bi bi-telephone me-2"
-                  style={{ color: "#96c844" }}
-                ></i>
-                +254 67 52711
-              </p>
-              <p style={{ color: "#ccc", marginBottom: "8px" }}>
-                <i
-                  className="bi bi-envelope me-2"
-                  style={{ color: "#96c844" }}
-                ></i>
-                info@jkuat.ac.ke
-              </p>
+                <h5
+                  className="mb-0"
+                  style={{
+                    color: "#7cb342",
+                    fontWeight: "bold",
+                    fontSize: "18px",
+                  }}
+                >
+                  Hostel info
+                </h5>
+              </div>
             </div>
           </div>
-          <hr style={{ borderColor: "#333" }} />
-          <div
-            className="text-center"
-            style={{ color: "#888", fontSize: "14px" }}
-          >
-            © 2024 Jomo Kenyatta University of Agriculture and Technology. All
-            Rights Reserved.
-          </div>
-        </div>
-      </footer>
+        </main>
+      </div>
     </div>
   );
 };
 
-export default JkuatClone;
+export default StudentDashboard;
