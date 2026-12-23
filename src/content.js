@@ -1,8 +1,26 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const StudentDashboard = () => {
   const [socialOpen, setSocialOpen] = useState(true);
   const [activeMenu, setActiveMenu] = useState("Dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(
+    typeof window !== "undefined" ? window.innerWidth >= 992 : true,
+  );
+
+  // Track viewport size to control sidebar default behavior
+  useEffect(() => {
+    const onResize = () => {
+      const desktop = window.innerWidth >= 992;
+      setIsDesktop(desktop);
+      // Auto-open on desktop, auto-close on mobile when crossing the breakpoint
+      setSidebarOpen(desktop);
+    };
+    window.addEventListener("resize", onResize);
+    // Initialize once on mount
+    setSidebarOpen(window.innerWidth >= 992);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const menuItems = [
     { icon: "bi-grid", label: "Dashboard" },
@@ -24,6 +42,18 @@ const StudentDashboard = () => {
     { icon: "bi-headset", label: "Virtual Assistant" },
   ];
 
+  const handleMenuClick = (item) => {
+    if (item.hasSub) {
+      setSocialOpen(!socialOpen);
+    } else {
+      setActiveMenu(item.label);
+      // Close sidebar on mobile after selecting a menu item
+      if (!isDesktop) setSidebarOpen(false);
+    }
+  };
+
+  const sidebarWidth = "240px";
+
   return (
     <div
       className="d-flex flex-column vh-100"
@@ -32,9 +62,9 @@ const StudentDashboard = () => {
       {/* Top Header */}
       <header
         className="d-flex align-items-center justify-content-between px-3 bg-white border-bottom"
-        style={{ height: "70px" }}
+        style={{ height: "70px", flexShrink: 0, zIndex: 20 }}
       >
-        <div className="d-flex align-items-center">
+        <div className="d-flex align-items-center" style={{ minWidth: 0 }}>
           <img
             src="https://via.placeholder.com/50x50/2e7d32/ffffff?text=JKUAT"
             alt="Logo"
@@ -42,24 +72,35 @@ const StudentDashboard = () => {
               width: "50px",
               height: "50px",
               borderRadius: "50%",
-              marginRight: "20px",
+              marginRight: "16px",
+              flexShrink: 0,
             }}
           />
           <button
-            className="btn btn-link text-success p-0 me-3"
-            style={{ fontSize: "22px" }}
+            className="btn btn-link text-success p-0 me-2"
+            style={{ fontSize: "22px", flexShrink: 0 }}
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle menu"
           >
             <i className="bi bi-list"></i>
           </button>
           <h5
-            className="mb-0"
-            style={{ color: "#7cb342", fontWeight: "bold", fontSize: "20px" }}
+            className="mb-0 text-truncate"
+            style={{
+              color: "#7cb342",
+              fontWeight: "bold",
+              fontSize: "20px",
+            }}
+            title="Jomo Kenyatta University Of Agriculture And Technology"
           >
-            Jomo Kenyatta University Of Agriculture And Technology
+            <span className="d-none d-md-inline">
+              Jomo Kenyatta University Of Agriculture And Technology
+            </span>
+            <span className="d-inline d-md-none">JKUAT Portal</span>
           </h5>
         </div>
-        <div className="d-flex align-items-center">
-          <div className="position-relative me-4">
+        <div className="d-flex align-items-center" style={{ flexShrink: 0 }}>
+          <div className="position-relative me-3 me-md-4">
             <i className="bi bi-bell fs-4 text-secondary"></i>
             <span
               className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
@@ -70,7 +111,7 @@ const StudentDashboard = () => {
           </div>
           <div className="d-flex align-items-center">
             <i className="bi bi-person-circle fs-3 text-secondary me-2"></i>
-            <span className="text-secondary">
+            <span className="text-secondary d-none d-sm-inline">
               Hi, <strong>Okwaro</strong>
             </span>
             <i
@@ -81,26 +122,61 @@ const StudentDashboard = () => {
         </div>
       </header>
 
-      <div className="d-flex flex-grow-1" style={{ overflow: "hidden" }}>
+      {/* Body: Sidebar + Main */}
+      <div
+        className="d-flex flex-grow-1"
+        style={{ overflow: "hidden", position: "relative" }}
+      >
+        {/* Mobile backdrop */}
+        {sidebarOpen && !isDesktop && (
+          <div
+            onClick={() => setSidebarOpen(false)}
+            style={{
+              position: "fixed",
+              top: "70px",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: "rgba(0,0,0,0.4)",
+              zIndex: 10,
+            }}
+          />
+        )}
+
         {/* Sidebar */}
         <aside
           style={{
-            width: "240px",
+            width: sidebarWidth,
+            minWidth: sidebarWidth,
             backgroundColor: "#8bc34a",
             overflowY: "auto",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
+            transition: "transform 0.25s ease, margin-left 0.25s ease",
+            // Desktop: collapse by negative margin. Mobile: slide off-screen.
+            marginLeft: isDesktop
+              ? sidebarOpen
+                ? "0"
+                : `-${sidebarWidth}`
+              : "0",
+            position: isDesktop ? "relative" : "fixed",
+            top: isDesktop ? "auto" : "70px",
+            bottom: isDesktop ? "auto" : "0",
+            left: 0,
+            zIndex: 15,
+            transform: isDesktop
+              ? "none"
+              : sidebarOpen
+                ? "translateX(0)"
+                : "translateX(-100%)",
           }}
         >
           <ul className="list-unstyled mb-0">
             {menuItems.map((item, idx) => (
               <li key={idx}>
                 <div
-                  onClick={() => {
-                    if (item.hasSub) setSocialOpen(!socialOpen);
-                    else setActiveMenu(item.label);
-                  }}
+                  onClick={() => handleMenuClick(item)}
                   className="d-flex align-items-center justify-content-between px-3 py-3"
                   style={{
                     backgroundColor:
@@ -150,6 +226,10 @@ const StudentDashboard = () => {
                           fontSize: "13px",
                           borderBottom: "1px solid rgba(255,255,255,0.05)",
                         }}
+                        onClick={() => {
+                          setActiveMenu(sub);
+                          if (!isDesktop) setSidebarOpen(false);
+                        }}
                       >
                         {sub}
                       </li>
@@ -168,9 +248,12 @@ const StudentDashboard = () => {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-grow-1 p-4" style={{ overflowY: "auto" }}>
+        <main
+          className="flex-grow-1 p-3 p-md-4"
+          style={{ overflowY: "auto", minWidth: 0 }}
+        >
           {/* Top Sub-nav */}
-          <div className="d-flex justify-content-between align-items-center mb-4">
+          <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
             <h6
               className="mb-0"
               style={{ color: "#7cb342", fontWeight: "bold" }}
@@ -180,7 +263,7 @@ const StudentDashboard = () => {
             <div className="d-flex">
               <a
                 href="#/statement"
-                className="text-decoration-none me-5"
+                className="text-decoration-none me-3 me-md-5"
                 style={{
                   color: "#7cb342",
                   fontWeight: "500",
@@ -203,21 +286,22 @@ const StudentDashboard = () => {
             </div>
           </div>
 
-          <div className="row">
+          <div className="row g-3 g-md-4">
             {/* Left Column */}
-            <div className="col-lg-8">
+            <div className="col-12 col-lg-8">
               {/* Welcome Card */}
               <div
                 className="card border-0 shadow-sm mb-4"
-                style={{ borderRadius: "8px", padding: "30px" }}
+                style={{ borderRadius: "8px", padding: "24px" }}
               >
-                <div className="d-flex justify-content-between align-items-center">
-                  <div>
+                <div className="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                  <div style={{ minWidth: 0 }}>
                     <h3
                       style={{
                         color: "#7cb342",
                         fontWeight: "bold",
                         marginBottom: "15px",
+                        fontSize: "clamp(20px, 3vw, 28px)",
                       }}
                     >
                       Welcome back, Okwaro
@@ -233,6 +317,7 @@ const StudentDashboard = () => {
                     </p>
                   </div>
                   <div
+                    className="d-none d-sm-block"
                     style={{ fontSize: "80px", color: "#7cb342", opacity: 0.7 }}
                   >
                     <i className="bi bi-laptop"></i>
@@ -310,14 +395,14 @@ const StudentDashboard = () => {
             </div>
 
             {/* Right Column */}
-            <div className="col-lg-4">
+            <div className="col-12 col-lg-4">
               {/* Fee Balance Card */}
               <div
                 className="card border-0 shadow-sm mb-4 text-white"
                 style={{
                   backgroundColor: "#0d6efd",
                   borderRadius: "8px",
-                  padding: "30px",
+                  padding: "24px",
                 }}
               >
                 <div className="d-flex align-items-center">
@@ -338,7 +423,7 @@ const StudentDashboard = () => {
                 style={{
                   backgroundColor: "#3f51b5",
                   borderRadius: "8px",
-                  padding: "30px",
+                  padding: "24px",
                 }}
               >
                 <div className="d-flex">
@@ -349,6 +434,7 @@ const StudentDashboard = () => {
                       height: "60px",
                       backgroundColor: "#fff",
                       borderRadius: "4px",
+                      flexShrink: 0,
                     }}
                   >
                     <i
@@ -356,7 +442,7 @@ const StudentDashboard = () => {
                       style={{ color: "#3f51b5", fontSize: "24px" }}
                     ></i>
                   </div>
-                  <div className="flex-grow-1">
+                  <div className="flex-grow-1" style={{ minWidth: 0 }}>
                     <h6
                       className="mb-1"
                       style={{ fontWeight: "bold", fontSize: "13px" }}
