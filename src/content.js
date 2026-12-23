@@ -179,7 +179,7 @@ const StudentDashboard = () => {
             </h6>
             <div className="d-flex">
               <a
-                href="#"
+                href="#/statement"
                 className="text-decoration-none me-5"
                 style={{
                   color: "#7cb342",
@@ -190,7 +190,7 @@ const StudentDashboard = () => {
                 Finance
               </a>
               <a
-                href="#"
+                href="#/finance"
                 className="text-decoration-none"
                 style={{
                   color: "#7cb342",
@@ -253,7 +253,7 @@ const StudentDashboard = () => {
                   Current Registered Units
                 </h5>
                 <a
-                  href="#"
+                  href="#/units"
                   className="text-decoration-none"
                   style={{
                     color: "#7cb342",
